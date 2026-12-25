@@ -169,7 +169,7 @@ The rules in the printed block are the operational form of the capture protocol 
 [`universal-agent-todo-capture.md`](universal-agent-todo-capture.md) sections 6 and 7. In
 short, a paired agent:
 
-1. calls `get_briefing` at session start with the last known cursor and keeps the returned
+1. calls `get_briefing` only when the owner asks for an overview, with the last known cursor, and keeps the returned
    cursor for the next session,
 2. captures only explicit intent, and asks once when it is unsure whether something
    belongs in State,

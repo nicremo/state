@@ -141,7 +141,7 @@ func NewHandler(config Config) http.Handler {
 		Name:    "state",
 		Version: config.Version,
 	}, &mcp.ServerOptions{
-		Instructions: "At session start, call get_briefing with the last known cursor. When the user explicitly asks to be reminded, call create_reminder. Include the relevant original user wording in source_text and use a stable client_request_id. Report success only after the tool confirms storage. Use expected_revision for edits. Fetch get_reminder when full comments, occurrences, or history are needed. Notes hold the owner's unstructured knowledge: search_notes and get_note read them when relevant, create_note and update_note only on explicit request. Photos and recordings the owner gives you go through add_note_attachment and process_note; State's own notes AI reads and organizes them.",
+		Instructions: "Use State only when the user asks about reminders, tasks or notes. Never call get_briefing automatically at session start. When the user explicitly asks to be reminded, call create_reminder. Include the relevant original user wording in source_text and use a stable client_request_id. Report success only after the tool confirms storage. Use expected_revision for edits. Fetch get_reminder when full comments, occurrences, or history are needed. Notes hold the owner's unstructured knowledge: search_notes and get_note read them when relevant, create_note and update_note only on explicit request. Photos and recordings the owner gives you go through add_note_attachment and process_note; State's own notes AI reads and organizes them.",
 	})
 	instance.registerTools()
 	streamable := mcp.NewStreamableHTTPHandler(func(*http.Request) *mcp.Server {
@@ -173,7 +173,7 @@ func (server *server) registerTools() {
 
 	mcp.AddTool(server.mcp, &mcp.Tool{
 		Name:        "get_briefing",
-		Description: "Start every session here. Returns bounded current reminders and changes since a cursor; keep the returned cursor.",
+		Description: "Call only when the user asks for an overview, never automatically at session start. Returns bounded current reminders and changes since a cursor; keep the returned cursor.",
 		Annotations: readOnly,
 	}, server.getBriefing)
 	mcp.AddTool(server.mcp, &mcp.Tool{
