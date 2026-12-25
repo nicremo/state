@@ -43,7 +43,7 @@ func RemoveRuleBlock(existing string) string {
 func DefaultAgentRules() string {
 	return `State is the owner's shared memory for tasks and reminders, used by all of his agents (MCP server "state").
 
-- Session start: call get_briefing.
+- Use State only when the owner asks about reminders, tasks or notes. Never call get_briefing automatically at session start.
 - Explicit task or recurring obligation ("remind me", "every month ..."): ask once when date, time or recurrence is unclear. Never invent a date or recurrence. Then call create_reminder with the owner's words as source_text and a fresh UUIDv7 client_request_id. Report success only after stored=true.
 - New context: add_comment. Before update_reminder pass expected_revision. Never store secrets.
 - Without MCP: statectl reminder create --profile <profile> --title ... --source-text ... (see statectl reminder --help).
